@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarush Srivastava's Project Portfolio</title>
+  <link rel="icon" href="images/icon.png">
+  <meta name="description" content="A showcase of projects by Tarush Srivastava, printed on a newspaper.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="paper" id="paper">
+
+    <!-- MASTHEAD — your name is the title of the paper -->
+    <header class="masthead">
+      <div class="mast-top">
+        <span>Vol. I &middot; No. 1</span>
+        <span class="ear">&ldquo;Computer Science and Mechanical Engineering.&rdquo;</span>
+        <span>Price: FREE</span>
+      </div>
+      <h1 class="nameplate"><a href="index.html">Tarush Srivastava</a></h1>
+      <div class="dateline">
+        <span class="today"></span>
+        <span>Project Portfolio Edition</span>
+        <span><a href="mailto:tarushtwisha@gmail.com">Resume</a></span>
+      </div>
+    </header>
+
+    <main class="front">
+      <!-- STORIES — built from js/projects.js -->
+      <section class="stories" id="stories" aria-label="Projects"></section>
+
+      <!-- ABOUT ME — edit this column -->
+      <aside class="sidebar">
+        <section class="box editor">
+          <h2 class="label">From the Editor</h2>
+          <p class="dropcap">
+            Hello. My name is Tarush Srivastava, a fourth year Mechanical Engineering and Computer Science student at 
+            Adelaide University, interested in Machine Learning, Automation, Algorithms and Finance. 
+          </p>
+          <p>
+            I enjoy making small projects to explore my interests, and also try to make programs that have practical usecases. While mostly 
+            working on the software side so far, I want to expand to building automated machines, and more hardware. I hope you enjoy checking my projects out!
+          </p>
+          <p class="sig">&mdash; Tarush Srivastava</p>
+        </section>
+
+        <section class="box">
+          <h2 class="label">Reach the Editor</h2>
+          <ul class="contact">
+            <li><a href="https://github.com/tarushsrivastava1" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tarushsrivastava/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="mailto:tarushtwisha@gmail.com">Email</a></li>
+          </ul>
+        </section>
+
+        <section class="box">
+          <h2 class="label">In This Edition</h2>
+          <ol class="toc" id="toc"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="colophon">
+      <p>Tarush Srivastava &middot; Set in type and printed on GitHub Pages</p>
+      <p>Site template created with the help of generative AI (Claude); all content written by Tarush Srivastava.</p>
+    </footer>
+  </div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/turn.js"></script>
+</body>
+</html>

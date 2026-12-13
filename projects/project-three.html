@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed Forward Neural Network | Tarush Srivastava's Project Portfolio</title>
+  <link rel="icon" href="../images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <!-- Note the ../ — project pages live one folder down -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="paper" id="paper">
+
+    <header class="running-head">
+      <a class="rh-name" href="../index.html" data-turn="back">Tarush Srivastava</a>
+      <span>Project Portfolio Edition</span>
+      <span class="today"></span>
+      <span>Page 4</span>
+    </header>
+
+    <article class="feature">
+      <a class="back" href="../index.html" data-turn="back">&#9666; Front Page</a>
+
+      <p class="kicker">C++</p>
+      <h1 class="feature-headline">Feed Forward Neural Network</h1>
+      <p class="feature-deck">No libraries, no assistance, just coding math.</p>
+      <p class="byline">By Tarush Srivastava &middot; 2025</p>
+
+      <figure class="photo photo-hero">
+        <div class="digit-plate" id="digit-reader">
+          <div class="dr-left">
+            <canvas id=livedemo class="dr-pad" width="280" height="280" aria-label="Drawing area: draw a digit from 0 to 9"></canvas>
+            <div class="dr-tools">
+              <div class="dr-in"><canvas class="dr-view" width="28" height="28" aria-hidden="true"></canvas><span>28&times;28 input<br>to the network</span></div>
+              <button class="dr-clear" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="dr-right">
+            <div class="dr-read" aria-live="polite"><div class="dr-guess">&ndash;</div><div class="dr-conf">Draw a digit</div></div>
+            <div class="dr-bars"></div>
+            <p class="dr-status">Loading model&hellip;</p>
+          </div>
+        </div>
+        <figcaption>Try it: draw a digit and the prediction updates as you draw. Every guess runs through my own C++ <code>feed_forward</code>, compiled to WebAssembly. (Backend built myself, front end built using Claude)</figcaption>
+      </figure>
+
+      <div class="feature-layout">
+        <div class="feature-body">
+          <p class="dropcap">
+            After seeing the rise of AI models, I wanted to find out how they actually work. I had seen a few videos, and found that the root of all of these models is a neural network. Just recently, at the time of writing this, I had just finished 
+            a machine learning course in my third year of university, and now I have a much more solid understanding. But at the time of working on this project, I was starting from a blank slate and self learning how machine learning actually works.
+            At the time, I was having a conversastion with one of my university tutors about different programming languages, and asked why Python is preferred over languages like C++. My basic thinking was that C++ is a faster language, so the 'learning'
+            part may happen faster. But I was told that Python has libraries in-built for machine learning. So I thought, what would happen if I tried machine learning inside another language I was learning, C++.
+          </p>
+
+          <p>
+            I was learning through videos, websites, and blogs, mostly learning about the maths, and the details about how weights and biases are stored in matrices, which are multiplied through layers, and normalised through sigmoid and ReLU functions.
+            I was intrigued how such a simple concept of linear relationships and matrices could work so well for converging to a correct solution, but it made so much sense. It was such a simple logic. I knew how these worked on pen and paper, and I 
+            thought I could implement this in code rather easily. I was browsing a website that made a neural network in Python using on maths libraries like NumPy, and using the in-built matrix operations to train a network on the MNIST handwritten digits
+            dataset. I wanted to replicate this in C++, going a step further by coding the matrix operations myself. It was simple, but I wanted to see if it would work.
+          </p>
+
+          <h2>How it works</h2>
+          <h3>The Network Object</h3>
+          <p>
+            I made a <code>Network()</code> object that contained a vector of integers called <code>layers</code>, which holds the amount of neurons in each layer. It also contains a <code>vector<vector<vector<double>>></code> of weights, and <code>vector<vector<double>></code> of biases,
+              which are initially randomly set with a normal distribution. These weights and biases have getter and setter functions. 
+          </p>
+          <h3>Mathematical functions</h3>
+          <p>The first function made was the sigmoid. It is simply <code>1/(1+exp(-z))</code>, so using the <code>cmath</code> library to access <code>exp()</code>, I was able to produce this function quite easily. I considered trying to code in the exponential
+          function by scratch, but thought this was a simple enough exception that I was going to use. In hindsight, I probably could have just used ReLU for simplicity, as my activation function, but I was not as informed about what ReLU actually was back then. In Python, 
+          the sigmoid will automatically detect if it is on a float/integer, or a matrix/vector. If it is a matrix/vector, it will go through the structure elementwise and sigmoid every value. For this, I made two functions, the simple one that works for singular values,
+          and one that works for every element in a matrix. I did the derivative in a similar way.
+          </p>
+          <p>
+            Another important function is the <code>dot_product</code> function. This is important for multiplying through the weights and biases of a network. To implement this, I used a nested loop to multiply each element of one vector/matrix with another. This is simple, 
+            and at the time it was the only solution I could think of, but I do think this is inefficient (see <em>What's next</em>). There is also a version of this function that adds a bias, which is the main usecase of this functionality in a neural network anyway. I also added an <code>outer_product</code> function,
+            which works as the actual dot product of two vectors as opposed to the elementwise product that the previous function used. Lastly, a <code>transpose</code> function was used for the backpropagation of the network learning process, which goes through each element and swaps the row and column indices around. 
+          </p>
+
+          <h3>Learning functions</h3>
+          <p>
+
+          </p>
+
+          
+
+          <h2>Challenges &amp; lessons</h2>
+          <p>
+            What was hard, and how did you get past it? This is often the most interesting part
+            for readers — and for anyone hiring.
+          </p>
+
+          <h2>What's next</h2>
+          <p>Ideas for improvements, or where the project is heading.</p>
+        </div>
+
+        <aside class="fact-box">
+          <h2 class="label">At a Glance</h2>
+          <dl>
+            <div><dt>Built with</dt><dd>C++</dd></div>
+            <div><dt>Type</dt><dd>Solo project</dd></div>
+            <div><dt>Role</dt><dd>Developer</dd></div>
+            <div><dt>Status</dt><dd>Prototype</dd></div>
+          </dl>
+          <a class="btn solid" href="https://github.com/tarushsrivastava1/NeuralNetwork" target="_blank" rel="noopener">View the code</a>
+          <a class="btn" href="#livedemo">Live demo</a>
+        </aside>
+      </div>
+
+      <nav class="page-nav">
+        <a href="project-two.html" data-turn="back">&#9666; Automated Minesweeper Bot: Page 3</a>
+        <a href="project-four.html" data-turn="forward">UNO Card Game in MATLAB: Page 5 &#9656;</a>
+      </nav>
+    </article>
+
+    <footer class="colophon">
+      <p>Tarush Srivastava &middot; Set in type and printed on GitHub Pages</p>
+      <p>Site template created with the help of generative AI (Claude); all content written by Tarush Srivastava.</p>
+    </footer>
+  </div>
+
+  <script src="../js/turn.js"></script>
+  <script src="../js/digit-reader.js"></script>
+</body>
+</html>

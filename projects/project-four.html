@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO Card Game in MATLAB | Tarush Srivastava's Project Portfolio</title>
+  <link rel="icon" href="../images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <!-- Note the ../ — project pages live one folder down -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="paper" id="paper">
+
+    <header class="running-head">
+      <a class="rh-name" href="../index.html" data-turn="back">Tarush Srivastava</a>
+      <span>Project Portfolio Edition</span>
+      <span class="today"></span>
+      <span>Page 5</span>
+    </header>
+
+    <article class="feature">
+      <a class="back" href="../index.html" data-turn="back">&#9666; Front Page</a>
+
+      <p class="kicker">MATLAB</p>
+      <h1 class="feature-headline">UNO Card Game in MATLAB</h1>
+      <p class="feature-deck">An unorthodox use case of MATLAB, to learn the basics of the language</p>
+      <p class="byline">By Tarush Srivastava &middot; 2024</p>
+
+      <!-- Swap the placeholder for a screenshot:
+           <img src="../images/project-four.png" alt="Screenshot of the project"> -->
+      <figure class="photo photo-hero">
+        <img src="../images/uno-full-screen.png" alt="Screenshot of the project">
+        <figcaption>Screenshot of a four player game of UNO! inside MATLAB.</figcaption>
+      </figure>
+
+      <div class="feature-layout">
+        <div class="feature-body">
+          <p class="dropcap">
+            For a <em> MATLAB and C </em>class at university, I was tasked with making a game or program in MATLAB that utilised
+             what was taught in the classes throughout the semester. We were taught vectors, matrices, loops, 
+             conditional execution, functions, and strings. While these are basics in any language, MATLAB was a completely
+             new language to me, and I had not done proper coding in years. Luckily, the only other language I had experience 
+             in was Python, another scripting language like MATLAB.
+          </p>
+          <p>
+            We were tasked with creating something unique. If we were making a game, it should have been one with a good level of complexity
+            and creativity. A basic coin flip game would not have scored well, for example. We also had to encompass all of the elements mentioned above 
+            that we were taught in class. The game could be basic, text based, and run in the terminal, but we had the option to
+            create a GUI. I wanted to challenge myself, as the other elements were quite easy, and I developed a basic GUI using the MATLAB figures.
+          </p>
+
+          <h2>How it works</h2>
+          <p>
+            The code consisted of a few major elements, to store the cards, prompt the players, assign players hands, and play the actual game, all in a working GUI.
+          </p>
+          <h3>Storing the cards</h3>
+          <p> 
+            Every card is stored in a matrix called <code>cards</code>. That matrix is then filled with 8 rows, 2 rows per each of the four colours, since each
+            card has two copies of itself. Then each row is filled with 14 columns, since there are 10 numbers (0-9), a skip, a +2, and a reverse. The last column is for 
+            a wild card, since there are 8 in a deck. I got these numbers from an official UNO card game pack. </p>
+            <p>To track which card it is, for example, a green 8, 
+            I used a formula and assigned a number system to each card. <code>cards(rowCards,colCards) = cards(rowCards,colCards) + (rowCards * 100);</code>. The first digit
+            of the three digit number represents the colour, and the last number represents the number, for example, a card with the id 203 is a red 3. 
+          </p>
+          <p>
+            Each player randomly gets 7 cards out of the deck, by choosing random integers that refer to a row and column in the <code>cards</code> matrix. This is done using a <code>while</code> loop,
+            with the condition being while the number of cards in the player's hand is less than 7. Once a card is selected from the matrix, that element is changed to 0, since that card cannot be chosen again,
+            to replicate a real UNO deck with finite cards. Each card is placed in a <code>hand</code>, which is appended to a <code>playerHands</code> matrix.
+          </p>
+          <h3>Playing the game</h3>
+          <p>Every turn, a card is in the middle of the board called <code>currentCard</code>. This card's code is stored, and if the current player's cards contain the same colour or number, they are not greyed out, while the rest
+          are. Each card is a button in the GUI, so the button can simply be deactivated, making this functionality easy to implement. Each player's cards can also be seen from the back, like you would be able to in a normal UNO game. 
+          Reverse, +2s, skips, are all stored as boolean variables, and that state is first checked, before the player has a change to make a move. This occurs at the beginning of the function.</p>
+          <h3>Taking turns</h3>
+          <p>This was a pass-and-play local multiplayer game, where the screen reloads everytime a new player is playing. This functionality is so the other players cannot see the previous player's cards. Popup dialogue boxes were used to 
+            prompt the player to open their screen every time they are ready, and when they want to end their turn. A max of 7 players are allowed, and all of their cards are displayed on screen. When cards are played or added, that change 
+            is displayed. When turns are skipped, or wildcards are played, the player is informed, and prompted to pass to the next player. 
+          </p>
+          <h3>Custom GUI</h3>
+          <p>The GUI consists of a figure, which is simply a blank colour, buttons for each of the player's cards (with their card icon as the image), and a pick up pile. Every other image on the screen is also shown as a button, for consistency,
+            but the other buttons do not have a usecase. The cards are all spaced a certain number of pixels apart, which was selected using trial and error. Like previously mentioned, the cards available to be played on the <code>currentCard</code>
+            are unhidden, as can be seen in the figure below.
+          </p>
+          <figure class="photo">
+            <img class="natural" src="../images/all-available-cards.png" alt="All available cards">
+            <figcaption>Showing all available cards for play.</figcaption>
+          </figure>
+          <!-- <ul>
+            <li>A key feature or technical decision</li>
+            <li>Another interesting piece</li>
+            <li>Something you're proud of</li>
+          </ul> -->
+
+          <blockquote class="pullquote">&ldquo;I built a custom GUI even though MATLAB has an inbuilt App designer.&rdquo;</blockquote>
+
+          <h2>Challenges &amp; lessons</h2>
+          <p>
+            The difficult part was the testing. Coming back to coding after a while made me realise how much code goes wrong, and how difficult it is to locate the problem. There were several occasions when the buttons would not work,
+            or the cards would not show correctly. What worked best was storing the cards and handing them out. Almost everything else had issues. I fixed them by keeping older, working copies, and changing elements one-by-one to 
+            find which addition actually broke it. 
+          </p>
+          <p>
+            Working with a GUI from scratch is really difficult, because when something doesn't work, it often just won't show anymore. A benefit of this is that I knew where the problem was, but I wouldn't be sure what the problem actaully was.
+            It was tedious, but rewarding in the end. 
+          </p>
+
+          <h2>What's next</h2>
+          <p>I have no plans to work on this further, as it was a simple showcase of my MATLAB understanding, and I use MATLAB more for its intended of maths uses rather than making games. But this could be further improved by adding names, to actually track who's cards are who's, and stacking of cards with more custom rules.</p>
+        </div>
+
+        <aside class="fact-box">
+          <h2 class="label">At a Glance</h2>
+          <dl>
+            <div><dt>Built with</dt><dd>MATLAB</dd></div>
+            <div><dt>Type</dt><dd>Solo Project</dd></div>
+            <div><dt>Role</dt><dd>Developer and Designer</dd></div>
+            <div><dt>Status</dt><dd>Finished</dd></div>
+          </dl>
+          <a class="btn solid" href="https://github.com/tarushsrivastava1/UNO-Card-Game-in-MATLAB/" target="_blank" rel="noopener">View the code</a>
+          <a class="btn" href="#showcase">Demo</a>
+        </aside>
+      </div>
+
+      <figure class="photo" id="showcase">
+        <video width="960px" height="" src="../images/uno-full-showcase.mkv" controls muted playsinline></video>
+        <figcaption>A round of the game with five players, playing full inside MATLAB.</figcaption>
+      </figure>
+
+      <nav class="page-nav">
+        <a href="project-three.html" data-turn="back">&#9666; Feed Forward Neural Network: Page 4</a>
+      </nav>
+    </article>
+
+    <footer class="colophon">
+      <p>Tarush Srivastava &middot; Set in type and printed on GitHub Pages</p>
+      <p>Site template created with the help of generative AI (Claude); all content written by Tarush Srivastava.</p>
+    </footer>
+  </div>
+
+  <script src="../js/turn.js"></script>
+</body>
+</html>

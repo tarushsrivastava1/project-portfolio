@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grasshopper to HabSim Bridge | Tarush Srivastava's Project Portfolio</title>
+  <link rel="icon" href="../images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <!-- Note the ../ — project pages live one folder down -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="paper" id="paper">
+
+    <header class="running-head">
+      <a class="rh-name" href="../index.html" data-turn="back">Tarush Srivastava</a>
+      <span>Project Portfolio Edition</span>
+      <span class="today"></span>
+      <span>Page 2</span>
+    </header>
+
+    <article class="feature">
+      <a class="back" href="../index.html" data-turn="back">&#9666; Front Page</a>
+
+      <p class="kicker">Python · Rhino 8 · Grasshopper · Tkinter</p>
+      <h1 class="feature-headline">Grasshopper to HabSim Bridge</h1>
+      <p class="feature-deck">Transferring variables between two completely unrelated software, in one click.</p>
+      <p class="byline">By Tarush Srivastava in collaboration with Tommy P, Tatiana K N, Manith K, and Alec W &middot; 2026</p>
+
+      <!-- Swap the placeholder for a screenshot:
+           <img src="../images/project-one.png" alt="Screenshot of the project"> -->
+      <figure class="photo photo-hero">
+        <img src="../images/gui-config.png" alt="Configuration GUI">
+        <figcaption>Configuration GUI.</figcaption>
+      </figure>
+
+      <div class="feature-layout">
+        <div class="feature-body">
+          <p class="dropcap">
+            The Grasshopper to HabSim Bridge was designed to reduce the effort of a PhD researcher modelling lunar habitats on Rhinoceros and Grasshopper and running simulations on those models in NASA’s software called HabSim. As part of our ICT Capstone project, we had to develop a method to transfer the variables from Grasshopper to HabSim, an otherwise tedious, manual task. Our client had hundreds of variables she had to transfer from Grasshopper into HabSim, scrolling through the code to find the correct spot, and manually type the new value. 
+            We initially developed a method to transfer data between two files by iterating through the lines and using regular expression matching in Python’s <code>re</code> library to locate any instance of what a variable may be being assigned, for example, <code>mass = 1.5</code>. It searchers for a string matching to a float, and other combinations that may arise, like a string matching to a string, or even a formula (<code>a = b + 2</code>). Then, a write function would change the right-hand side to whichever number was chosen. 
+            Later, this functionality was implemented into Grasshopper, where Python blocks can be fed variables and those variables can be used inside the script. These were then linked to a MATLAB script, and then the variables were able to be linked in Grasshopper to the block, and one button click transferred them to the correct script, ready for that script to be used.
+          </p>
+          <blockquote class="pullquote">&ldquo;Other researchers may want to use this, but aren’t as tech savvy&rdquo;</blockquote>
+          <p>
+            The basics of our task were done, so we decided to work on some stretch deliverables. We asked the client what her current process looks like, and any requests she has for us to help reduce her workload. She had a few suggestions, like a GUI, but it was after hearing her manual process that we were actually able to make suggestions to her. For example, we suggested a full GUI that maps the variables to each other automatically, but allows the user to change links and change variables manually if needed. Part of this functionality would be editing this once, and saving that configuration and using it every single run, so it wouldn’t need to be changed every time. Another suggestion was actually running the MATLAB for her from Grasshopper, so that the user doesn’t need to keep switching apps. After conceptualising these ideas, we took it a step further by suggesting a full loop that transfers the variables and runs the MATLAB HabSim model, and she added that it would be useful if she could run multiple of these so she could save time, because she has a lot of iterations she needs to run.
+            So the goal went from creating a simple variable transfer script to a full on system that does all of the small, repetitive tasks for the user. This should all be packed in an easy-to-use package that anyone can use, since she advised us that many of the other researchers may not be as well-informed about programming.
+          </p>
+
+          <h2>How it works</h2>
+          <ul>
+            <li>Configuration GUI</li>
+            <li>Multirun system</li>
+            <li>MATLAB transfer</li>
+            <li>CSV transfer</li>
+            <li>Run MATLAB</li>
+          </ul>
+
+          <h3>Configuration GUI</h3>
+          <p>
+            The configuration GUI is used for the user to configure all of the variables required for the transfer, with the ability to change the values, variable links, and value formats, and the ability to check and load the transfer history and edit notifications. The centre of the GUI contains all of the variables that are detected in the workspace, through the Grasshopper block's inputs. Here, the user can select to transfer all variables, or include variables, or exclude variables, with checkboxes. This allows for user control, and since there may be hundreds of variables,
+            out of which the user may only want to select a few, the include variable checkboxes option is available. 
+          </p>
+          <p>
+            An auto match button automatically links the variables together (through the name detection process of going through the file and looking for the <code>variable = value</code> format). A fuzzy matching algorithm was also implemented to link similarly spelt variable names, to allow for typos and naming conventions. The links can also be cleared, and the destination variables can be manually edited to any other variable name. A value formats button opens another GUI which allows the user to add custom variable structures. For example, MATLAB by default stores vectors with spaces or commas as seperators, but maybe inside Grasshopper,
+            the user used a different seperator, like <code>|</code> or <code>.</code>. They can use value formats to create a custom variable format, seperate from the ones already hard coded in, that will work for every transfer.
+          </p>
+          <p>
+            The history tab opens all configurations and variable transfers previously done, with information about their variables, how many were transfered, dates, times. This data is all stored in a <code>.json</code> file, and can be loaded if the user wants. A notification configuration is also available. The user receives notifications to their desktop by default, but has the option to receive notifications on their phone, which is set up in this menu. They can also choose to receive the notification at the end of every iteration of the loop, or at the end of the entire multirun. 
+          </p>
+          <p>
+            This GUI was made using Tkinter, and the in-built buttons, dropdown menus, and displays. AI was used to fit, scale, and position all of the elements correctly, as otherwise trial and error would be required.
+          </p>
+          <p>
+            The input of this block are the names and values of the variables, the MATLAB file being transferred to, and an open button. The output sends the configuration to the MATLAB transfer website, but the configuration is saved to a file which the other block can read.
+          </p>
+
+          <h3>Multirun system</h3>
+          <p>
+            The multirun system was the last to be implemented. This opens a GUI where the user can select the number of iterations, and each iteration is able to be filled out with the respective variables that the user wants to change. The iteration fill out boxes change automatically when the number of iterations changes, and also when the connected entwined input has a certain amount of copies of the variables. The code does this by changing the number of displayed fill out boxes based on the input of the number of iterations.
+          </p>
+          <p>
+            This configuration can be exported, and imported later, so that the user can set it up once and run the same process multiple times. This uses a <code>.json</code> once again, and loads the saved values when needed later. This file format is efficient and can be accessed quickly and easily. At the bottom of the GUI, a <code>Run Iterations</code> button launches the multirun process.
+          </p>
+          <p>
+            The inputs of this are the names and values, and an open button that launches the GUI. The GUI
+          </p>
+
+          <h3>MATLAB transfer</h3>
+          <p>
+            
+          </p>
+
+          <h3>CSV transfer</h3>
+          <p>
+            
+          </p>
+
+          <h3>Run MATLAB</h3>
+          <p>
+            
+          </p>
+
+
+          <h2>Challenges &amp; lessons</h2>
+          <p>
+            What was hard, and how did you get past it? This is often the most interesting part
+            for readers — and for anyone hiring.
+          </p>
+
+          <h2>What's next</h2>
+          <p>There are no plans to further develop this project. This is a niche use case, and does the job for the clients. We are staying in touch with the clients in case any ammendments need to be made.</p>
+          <p> Further extensions could include making a more universal transfer system that works beyond just these two applications, which would have a more practical use case, but at the moment, that will not be pursued.</p>
+        </div>
+
+        <aside class="fact-box">
+          <h2 class="label">At a Glance</h2>
+          <dl>
+            <div><dt>Built with</dt><dd>Python, Grasshopper, tkinter</dd></div>
+            <div><dt>Type</dt><dd>ICT Capstone Group Project</dd></div>
+            <div><dt>Role</dt><dd>Developer and Designer</dd></div>
+            <div><dt>Status</dt><dd>Finished</dd></div>
+          </dl>
+          <a class="btn" href="#showcase" >Demo</a>
+        </aside>
+      </div>
+
+      <figure class="photo" id="showcase">
+        <video width="960px" height="" src="../images/full-system.mkv" controls muted playsinline></video>
+        <figcaption>A demonstration of the full loop of the system.</figcaption>
+      </figure>
+
+      <nav class="page-nav">
+        <a href="../index.html" data-turn="back">&#9666; Back to the Front Page</a>
+        <a href="project-two.html" data-turn="forward">Automated Minesweeper Bot: Page 3 &#9656;</a>
+      </nav>
+    </article>
+
+    <footer class="colophon">
+      <p>Tarush Srivastava &middot; Set in type and printed on GitHub Pages</p>
+      <p>Site template created with the help of generative AI (Claude); all content written by Tarush Srivastava.</p>
+    </footer>
+  </div>
+
+  <script src="../js/turn.js"></script>
+</body>
+</html>

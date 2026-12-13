@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Minesweeper Bot | Tarush Srivastava's Project Portfolio</title>
+  <link rel="icon" href="../images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <!-- Note the ../ — project pages live one folder down -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="paper" id="paper">
+
+    <header class="running-head">
+      <a class="rh-name" href="../index.html" data-turn="back">Tarush Srivastava</a>
+      <span>Project Portfolio Edition</span>
+      <span class="today"></span>
+      <span>Page 3</span>
+    </header>
+
+    <article class="feature">
+      <a class="back" href="../index.html" data-turn="back">&#9666; Front Page</a>
+
+      <p class="kicker">Python · OpenCV · PyAutoGUI</p>
+      <h1 class="feature-headline">Automated Minesweeper Bot</h1>
+      <p class="feature-deck">A simple bot that detects a Minesweeper window on the screen and solves it automatically.</p>
+      <p class="byline">By Tarush Srivastava &middot; 2026</p>
+
+      <!-- Swap the placeholder for a screenshot:
+           <img src="../images/project-two.png" alt="Screenshot of the project"> -->
+      <figure class="photo photo-hero">
+        <img src="../images/board.png" alt="Screenshot of the project">
+        <figcaption>The Minesweeper software that the automated bot solves.</figcaption>
+      </figure>
+
+      <div class="feature-layout">
+        <div class="feature-body">
+          <p class="dropcap">
+            Recently, I had been quite intrigued with videos I was seeing about automating games, like Snake, Mario, and the Chrome Dinosaur game. But many of the creators would replicate the game
+            themselves first, rather than playing on the existing software. I did some research, and found that a Python library called OpenCV has an infinite number of usecases for image recognition, 
+            including analysing elements from screenshots on the desktop. A simple function of OpenCV is matching elements of a screenshot with a saved image, which was utilised in this project.
+          </p>
+          <p>
+            The game I wanted to automate was Minesweeper, because it is simple, with only one move and limited states of the game, but also because the strategy can be complex. A thinking process might seem
+            easy to our human minds, but coding that is more difficult. 
+          </p>
+          <p>My thought process was to first figure out how to screenshot the desktop and find where the Minesweeper window is. Then, it would read the window for which squares are blank, labelled, or uncovered. 
+            From there, the program should convert that image data into something usable for the algorithm, so all of the squares and their surrounding squares can be accessed. Lastly, a looping algorithm should 
+            go through all of the Minesweeper rules a 'human player' would use, and solve the board.
+          </p>
+
+          <h2>How it works</h2>
+          <p>
+            The program works in three main sections:
+          </p>
+          <ul>
+            <li>Board location</li>
+            <li>Matrix conversion</li>
+            <li>Algorithm</li>
+          </ul>
+
+          <h3>
+            Board Location
+          </h3>
+          <p>
+            To locate the board, I used Python's <code>mss</code> library (Multiple ScreenShots) to take a screenshot of the desktop, and then using OpenCV's <code>matchTemplate</code> function, I matched a picture of the 
+            Minesweeper board with the screenshot. This game the pixel coordinates of the location of the board, and that became the <code>board_region</code>. From here onwards, the code will only take a screenshot of that region. 
+            This is more resource efficient, and also removes the need to crop the screenshot to the region every step. 
+          </p>
+          <h3>Matrix Conversion</h3>
+          <p> For the computer to actually see the board, I wanted to convert the image into a 16 x 30 matrix that replicated the board, with characters like <code>■</code>, <code>□</code>, and numbers in the cells of the matrix to 
+              represent all of the data. To achieve this, I used template matching from OpenCV, once again, to find which region of the board contained which tile. I started in the top left, and iterated 32 pixels per column in each row.
+              The template matching successfully identified when a square was blank in either a covered or uncovered form. To find the numbers, I extracted the hex value of the central pixel of each square I was iterating through. Then, I used 
+              an predetermined map of each pixel colour and its corresponding number, since each number has a different colour. Template matching was also used to find flags and mines, but they are not used for the algorithm so they are not relevant.
+              The code can thus successfully replicate the board in an array. </p>
+
+          <h3>Algorithm</h3>
+          <p>
+            The most difficult part of this project was the algorithm, as converting human thoughts, logic, and strategies into code can often be difficult. First the board is initialised with the <code>initialise_board</code> function. Then follows a <code>while</code> loop
+            where every iteration of the loop is one 'solve' of the current board. It takes a screenshot of the board and converts that to a usable matrix. Then, it iterates through every element of the matrix, adding covered square coordinates to an <code>unrevealed</code> set.
+            If a bomb is detected, the loop automatically breaks. Then, it searches through the matrix for any numbers, and if it finds one, it checks all of the neighbouring cells using the <code>neighbours</code> function. Majority of this code works with trying to solve for a cell's neighbours, rather than a graph approach like DFS or BFS, since every single cell depends on its immediate neighbours. It then adds any mines to a <code>surrounding_mine_count</code>,
+            and if that count is satisfied, it means that all of the mines around this number are successfully identified. All of the other unknown, covered cells, can be classified as safe, and these are added to a <code>safe_pending</code> set. This is the first, simplest rule, of minesweeper.
+          </p>
+          <p> To find some of those mines, part of the code also uses simple addition checks, like <code>if surrounding_mine_count + surrounding_unrevealed == val</code>, which checks if the surrounding mines and unrevealed are equal to the value. If they are, then it means they are all mines.
+              This also works if either of those variables is equal to zero, since that is also a case that could be present. 
+          </p>
+          <p>
+            A more complex rule that was implemented was constraints. This was more difficult to code, especially because I had an idea in my head for how I would do it, but didn't know how a computer could check for it.
+            The next section of the code went through the neighbours that were unknown. If the unknown neighbours around the current cell was greater than zero, meaning there could have been some mines in the unknown neighbours, but not all of them,
+            it added the unknown neighbours and how many mines are left to an array called <code>constraints</code>. This was then used to compare different constraints according to different cells. Constraints of coordinate <code>(x1,y1)</code> were compared to constraints 
+            of coordates <code>(x2,y2)</code>, and if there were any overlaps, and it was the only overlap, then that constraint would be counted as correct. 
+          </p>
+          <p>
+            Finally, once the rules were checked for every cell in the board, a function clicked all of the pixel coordinates of the squares using PyAutoGUI, and the entire solving process happened again. 
+          </p>
+
+          <h2>Challenges & Lessons</h2>
+          <p>
+            Like I have mentioned a few times, a difficult part of this project was coding my thoughts and logic, because some of these concepts are difficult to explain. The answer makes sense in my head, but I'm not sure how to express that, and in order to code that logic, I need to figure out 
+            how to express it. I did consult AI a few times to help me express my logic, because I could somewhat explain it in words. In the end, it was really satisfying seeing my logic actually being followed by a piece of code, correctly at that as well.
+          </p>
+          <p>There are still some limitations, but that is largely due to the Minesweper application I am using. It does not guarantee that an open is solveable, or that guessing is never required. The bot often gets to a point where it needs to guess, more notable at the start. 
+            Here, it sometimes guesses a mine, and the run ends there. There is nothing that can be done about that with the current application.
+          </p>
+          <h2>What's next</h2>
+          <p>I am thinking of making this code work for multiple minesweeper apps, like the Google Doodle one as well. It is easy to hard code them, I'd simply just change the screenshots and change the board size, but I think it would be cooler, better, and more fun to try and 
+            code a few different 'universal' ways of using this. One could be selecting a region on the screen, that is the Minesweeper board, and the code automatically detects the cells. This could be done using OpenCV's colour matching tool.
+          </p>
+          <p>
+            My original idea was actually to use reinforcement learning in a neural network to solve a Minesweeper board, so I might try and make a program that does that, and compare the two and see which one works better. My prediction is the neural network will catch up and be just as good
+            as the hard coded rule program, and may even work better for some complex, dynamic programming situations that I did not go into depth for this project.
+          </p>
+        </div>
+
+        <aside class="fact-box">
+          <h2 class="label">At a Glance</h2>
+          <dl>
+            <div><dt>Built with</dt><dd>Python, OpenCV, PyAutoGUI</dd></div>
+            <div><dt>Type</dt><dd>Solo Project</dd></div>
+            <div><dt>Role</dt><dd>Developer</dd></div>
+            <div><dt>Status</dt><dd>Prototype</dd></div>
+          </dl>
+          <a class="btn solid" href="https://github.com/tarushsrivastava1/MinesweeperBot" target="_blank" rel="noopener">View the code</a>
+          <a class="btn" href="#showcase">Demo</a>
+        </aside>
+      </div>
+
+      <figure class="photo" id="showcase">
+        <video width="960px" height="" src="../images/minesweeper-full-run.mkv" controls muted playsinline></video>
+        <figcaption>A demonstration of the Minesweeper Bot solving a 16 x 30 board with 70 mines.</figcaption>
+      </figure>
+
+      <nav class="page-nav">
+        <a href="project-one.html" data-turn="back">&#9666; Grasshopper to Habsim: Page 2</a>
+        <a href="project-three.html" data-turn="forward">Feed Forward Neural Network: Page 4 &#9656;</a>
+      </nav>
+    </article>
+
+    <footer class="colophon">
+      <p>Tarush Srivastava &middot; Set in type and printed on GitHub Pages</p>
+      <p>Site template created with the help of generative AI (Claude); all content written by Tarush Srivastava.</p>
+    </footer>
+  </div>
+
+  <script src="../js/turn.js"></script>
+</body>
+</html>
