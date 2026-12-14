@@ -33,7 +33,7 @@
            <img src="../images/project-one.png" alt="Screenshot of the project"> -->
       <figure class="photo photo-hero">
         <img src="../images/gui-config.png" alt="Configuration GUI">
-        <figcaption>Configuration GUI.</figcaption>
+        <figcaption>A screenshot of the Configuration GUI, launched from a Grasshopper Python block.</figcaption>
       </figure>
 
       <div class="feature-layout">
@@ -85,34 +85,56 @@
             This configuration can be exported, and imported later, so that the user can set it up once and run the same process multiple times. This uses a <code>.json</code> once again, and loads the saved values when needed later. This file format is efficient and can be accessed quickly and easily. At the bottom of the GUI, a <code>Run Iterations</code> button launches the multirun process.
           </p>
           <p>
-            The inputs of this are the names and values, and an open button that launches the GUI. The GUI
+            The inputs of this are the names and values, and an open button that launches the GUI. The run signal sends a trigger output to the next block, and saves the current iteration as an integer in a file. It also saves a boolean that indicates that a current run has started. This bool is later updated by the Run MATLAB block, where once a process finishes, and this block detects that, it runs the next iteration.
           </p>
 
           <h3>MATLAB transfer</h3>
           <p>
-            
+            The MATLAB transfer block was one of the first, and least modified blocks throughout the build process. The block is simple. It receives the names and values that need to be transferred, and using the line-by-line variable searching method discussed earlier, changes the variables in the target file. It does this every time the block receives a trigger from the previous block. The configuration file is also received by the GUI config block, so that the code knows which variables to actually transfer.
+          </p>
+          <p>
+            A discussion we had amongst our team was the time complexity of this process. Every single line of the code needs to be searched, and then within that line, every variable needs to be checked for matching. This is an <code>O(n*m)</code> process, where <code>n</code> is the number of lines and <code>m</code> is the number of variables. We thought this didn't sound efficient, but we also couldn't think of a better, more efficient methodology to do this, at the time. Then we considered the worst case scenarios. 
+            The user's MATLAB code script was usually about a few hundred to less than a thousand lines long. For the variables, we estimated an upper limit of 200 variables, which was probably an overestimate. But this number seemed suitable to test, since it is a very large number for a manual workload that our client was doing, but quite a small number for a computer. So this came out to <code>200 000</code> checks in our code, which we deemed to be appropriate. Additionally, it was not a requirement by the client for this 
+            process to be optimised for efficiency, as even if the transfer took a few seconds, it would not affect her work method. The real bottleneck of her method was the time taken for simulations, which was well beyond our scope. In our own and the client's testing, this process was instant, so we were happy with the result.
           </p>
 
           <h3>CSV transfer</h3>
           <p>
-            
+            A later addition was the CSV transfer block. In her work process, a CSV file holds some of the settings of the Simulink the client runs in her HabSim simulation, and needed them to be changed. This was a bit difficult, since CSVs can be modified in different formats according to every user's usecase. So we catered towards the client's specific usecase, and wrote a predetermined format that she can edit that suits her own CSV. She can edit that format to modify a specific row, since it is sorted by an index she has within the CSV,
+            and select variables based on the header she had in her CSV. The transfer works similarly to the MATLAB transfer, but is even easier given we have the index for the row and the name of the column, so finding where the variable is located is even easier.
           </p>
 
           <h3>Run MATLAB</h3>
           <p>
-            
+            The Run MATLAB block was one of the most useful blocks in the process, since it can run the simulation directly from Grasshopper, in the background, without needing to open MATLAB. The time taken is the same, but it helps automate the entire process. It uses Python's <code>subprocesses</code> library, which allows for other processes to be launched directly from a Python script. The input of the block takes the MATLAB file and calls that file from the Python script. The script opens a Python terminal that shows the output of the MATLAB,
+            and once it opens, changes the bool from the multirun block to indicate that the loop is finished. Then the multirun goes again. 
           </p>
 
-
+          <h3>Some notes and caveats</h3>
+          <p>
+            All of the blocks have <code>Status</code> outputs that help the user see any errors if issues arise, and also track what each block has been doing. For example, the transfer variable blocks output which variables were transferred and changed to which value. 
+          </p>
+          <p>
+            The blocks can also work independently. Say the user only wants to transfer variables. They can wire a button to the trigger instead of the previous block, and it will transfer from the click of a button. The same goes for something like the Run MATLAB file. 
+          </p>
+          <p>
+            Python code blocks in Grasshopper are just like Python scripts. So our code could have all been in there. However, every time a code block runs, the entire Grasshopper application is unresponsive, which is problematic for a long process like the HabSim simulation. Additionally, there were some small differences in the code block compared to a conventional Python script, due to interations with the inputs and outputs. So we wrote all of our scripts externally, and just had the Grasshopper blocks call these external scripts. This turned out to be much more efficient as a process,
+            and since we were using the block for such a small usecase (calling scripts and outputting status messages), we used AI to implement that small part. That way, we didn't need to spend too much time learning all the minute details of the blocks, and could focus on building the more important functionality of the program.
+          </p>
+        
           <h2>Challenges &amp; lessons</h2>
           <p>
-            What was hard, and how did you get past it? This is often the most interesting part
-            for readers — and for anyone hiring.
+            The more difficult challenge in this project was the testing. Initially, we did not have any ability to test the actual code, since firstly, we did not have access to Grasshopper, and more importantly, we did not have access to the HabSim scripts. We were under the impression that we required a license, which we did not have, to utilise the Grasshopper software. We had virtual machine access to the software through our university, but the files would not save correctly. We were later able to access a free trial and perform some testing ourselves. 
+            The HabSim scripts were proprietry NASA tools, so we were unable to access the same version that our client was using. We were later informed that older versions are open source and available, but we had mostly finished with the major testing at that stage. So we had to do all our testing through the client. We would write some code, and then every Tuesday, via Zoom, we would test the files with the client, who was in the US. This was really difficult for us because we had to try and test, decode the problems, fix them, and send them back to test again, all in one meeting.
+          </p>
+          <p>
+            While this ended up working out in the end, since our client was extremely patient with the process, and knowing/learning a bit of coding herself, she understood the difficulties, we did learn that it is better to try and find solutions to these problems early rather than deal with a compromised solution, because often there are much better solutions.
           </p>
 
           <h2>What's next</h2>
           <p>There are no plans to further develop this project. This is a niche use case, and does the job for the clients. We are staying in touch with the clients in case any ammendments need to be made.</p>
           <p> Further extensions could include making a more universal transfer system that works beyond just these two applications, which would have a more practical use case, but at the moment, that will not be pursued.</p>
+          <p> An easier extension that could already work with the current codebase, without too many additions, is transferring to an external file which isn't MATLAB. Could be a Python, or a C++, or another file type. Since the variable searching and matching process would be the same, this is possible with a few modifications. Same goes for the run block.</p>
         </div>
 
         <aside class="fact-box">
