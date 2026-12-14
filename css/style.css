@@ -385,3 +385,9 @@ body.turning { perspective: 2600px; overflow: hidden; }
   .digit-plate { grid-template-columns: minmax(0, 1fr); }
   .dr-left { border-right: 0; border-bottom: 1px solid var(--ink); }
 }
+
+.photo video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
