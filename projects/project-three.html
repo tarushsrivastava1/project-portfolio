@@ -83,19 +83,42 @@
 
           <h3>Learning functions</h3>
           <p>
-
+            <code>update_mini_batch()</code> goes through each <code>mini_batch</code> and backpropagates to find the delta gradient of each iteration. Then it updates the gradients with this delta. I understood the maths behind this, and implementing it was rather easy for me, since it is just adding the small change to the gradients.
+          </p>
+          <p>
+            <code>backprop()</code> initialises the gradients and biases, and then backpropagates through the network using the <code>dot_product_bias()</code> function. Then the cost is established, and the sigmoid derivative vector is calculated. Then the cost and sigmoid derivative are multiplied together, to find the delta that needs to be added. 
+            The gradients of the weights and biases are calculated using the delta, and then the gradients weights and biases are found for each layer. These gradients are returned from the function.
+          </p>
+          <p>
+            <code>stochastic_gradient_descent()</code> does most of the learning. Every epoch, it goes through the entire training data, in portions of the <code>mini_batch</code>. It establishes all of the mini batches and calls <code>update_mini_batch()</code>.
           </p>
 
           
 
           <h2>Challenges &amp; lessons</h2>
           <p>
-            What was hard, and how did you get past it? This is often the most interesting part
-            for readers — and for anyone hiring.
+            A challenge I encountered a lot was during the testing phase. Sometimes the model would appear to be working, but it wouldn't actually learn. And then I would realise I have missed something. It was difficult to pinpoint what exactly it was, especially since if the program seemed to be working as a whole, as opposed to not working at all. 
+          </p>
+          <p>
+            As for the ML development size of things, because of how simple this is, the learning rate is fixed, and there is no early stoppage for if the model is oscillating around a specific solution. These are probably easy to implement, but in its current state, I have to wait through all of the epochs to get a usable solution, which is quite inconvenient at times.
           </p>
 
           <h2>What's next</h2>
-          <p>Ideas for improvements, or where the project is heading.</p>
+          <p>After making this, I worked a lot with machine learning and financial data to try and find patterns, using LSTM and XGBoost models in Python. This project taught me a lot about how neural networks work, and it made my class on machine learning a year later much easier. </p>
+          <p>
+            I wanted to extend this by training it to recognise handwritten letters, and make a software that could read pages of handwriting. Additionally, for the specific C++ model, adding Long Short Term Memory. 
+          </p>
+          <p>
+            I will compare the time performance of this model compared to a Python model of the same size. I predict that the Python model will be faster, because it is more optimised, but it will be interesting to see the results.
+          </p>
+          <p>
+            Lastly, I want to go a step further, and make a neural network in C. It was quite easy to use vectors in C++, so to challenge myself, I will use the raw functionality of C and see how much I can make.
+          </p>
+          <h2>Side note:</h2>
+          <p>
+            Above is the neural network in action. I used AI to develop an interfact in JavaScript quickly to showcase the accuracy that can be achieved by this model, and how quickly it can forward pass the data. This is not a demonstration of my JavaScript or application development skills, since I did not code that myself.
+            It is a demonstration of the performance of the neural network.
+          </p>
         </div>
 
         <aside class="fact-box">
